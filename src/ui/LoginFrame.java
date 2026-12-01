@@ -79,7 +79,10 @@ public class LoginFrame extends JFrame {
         brand.add(new DarkLogo(Theme.CONTROL_H));
         brand.add(name);
 
-        JLabel line = new JLabel("Single-elimination brackets for 4, 8 or 16 players or teams.");
+        JLabel headline = new JLabel("<html>Run the bracket.<br>Crown a champion.</html>");
+        headline.setFont(Theme.display(Theme.SIZE_XL));
+        headline.setForeground(Theme.ON_PRIMARY);
+        JLabel line = new JLabel("<html>Single-elimination brackets for 4, 8 or 16<br>players or teams.</html>");
         line.setFont(Theme.body(Theme.SIZE_M));
         line.setForeground(Theme.ON_PRIMARY);
         JLabel choose = new JLabel("Sport mode");
@@ -101,12 +104,16 @@ public class LoginFrame extends JFrame {
         JPanel foot = new JPanel();
         foot.setOpaque(false);
         foot.setLayout(new BoxLayout(foot, BoxLayout.Y_AXIS));
-        for (JComponent c : new JComponent[] {line, (JComponent) Box.createVerticalStrut(Theme.SPACE_XL), choose,
+        for (JComponent c : new JComponent[] {headline, (JComponent) Box.createVerticalStrut(Theme.SPACE_S), line,
+                (JComponent) Box.createVerticalStrut(Theme.SPACE_XL), choose,
                 (JComponent) Box.createVerticalStrut(Theme.SPACE_S), pills}) {
             c.setAlignmentX(LEFT_ALIGNMENT);
             foot.add(c);
         }
+        BracketArt art = new BracketArt();
+        art.setBorder(BorderFactory.createEmptyBorder(Theme.SPACE_XL, 0, Theme.SPACE_XL, 0));
         panel.add(brand, BorderLayout.NORTH);
+        panel.add(art, BorderLayout.CENTER);
         panel.add(foot, BorderLayout.SOUTH);
         return panel;
     }
